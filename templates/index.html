@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore provenance, restitution, and collection records for Nazi era looted art."
+    />
+    <title>AI Provenance Research</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/ai-provenance-logo.png') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="fixed-intro">
+        <header class="site-header">
+          <a class="brand" href="/" aria-label="Provenance Explorer home">
+            <span class="brand-mark" aria-hidden="true">
+              <img class="provenance-logo" src="/static/images/ai-provenance-logo.png" alt="" />
+            </span>
+            <strong>Provenance Explorer</strong>
+          </a>
+          <div class="status"><span></span> Research workspace</div>
+        </header>
+
+        <section class="hero">
+          <h1>AI Provenance Assistant</h1>
+          <p class="hero-tagline">Trace the story behind every record.</p>
+        </section>
+      </div>
+
+      <main>
+        <section class="research-grid">
+          <aside class="sidebar-stack">
+            <section class="history-card" aria-labelledby="history-title">
+              <div class="history-heading">
+                <div>
+                  <p class="section-label">Research sessions</p>
+                  <h2 id="history-title">Previous chats</h2>
+                </div>
+                <button id="new-chat" class="new-chat-button" type="button">New Chat</button>
+              </div>
+              <div id="chat-history" class="chat-history" aria-live="polite"></div>
+            </section>
+
+            <section class="guide-card">
+              <p class="section-label">Research guide</p>
+              <h2>Start with a focused question</h2>
+              <p>
+                Ask focused questions about artists, collections, restitution, transfer history,
+                and archival provenance.
+              </p>
+              <details class="field-guide">
+                <summary>Searchable fields</summary>
+                <div class="field-guide-body">
+                  <p class="field-guide-intro">Field descriptions for the collection database.</p>
+                  <label class="sr-only" for="field-search">Search fields</label>
+                  <input id="field-search" class="field-search" type="search" placeholder="Search fields..." />
+                  <div id="field-groups" class="field-groups">
+                    <section class="field-group">
+                      <h3>Artwork details</h3>
+                      <dl>
+                        <div class="field-entry"><dt>Artist</dt><dd>Name of the artist.</dd></div>
+                        <div class="field-entry"><dt>Title</dt><dd>Title of the artwork.</dd></div>
+                        <div class="field-entry"><dt>Medium</dt><dd>Type of work, such as painting, sculpture, or decorative art.</dd></div>
+                        <div class="field-entry"><dt>Description</dt><dd>Recorded description of the artwork.</dd></div>
+                        <div class="field-entry"><dt>Measurements</dt><dd>Recorded dimensions or measurements.</dd></div>
+                        <div class="field-entry"><dt>Framed</dt><dd>Available information about whether the artwork is framed.</dd></div>
+                        <div class="field-entry"><dt>Signed</dt><dd>Available information about an artist signature.</dd></div>
+                      </dl>
+                    </section>
+
+                    <section class="field-group">
+                      <h3>Ownership and collection</h3>
+                      <dl>
+                        <div class="field-entry"><dt>Owner</dt><dd>Recorded owner of the artwork.</dd></div>
+                        <div class="field-entry"><dt>Collection</dt><dd>Named collection or holding group associated with the artwork.</dd></div>
+                      </dl>
+                    </section>
+
+                    <section class="field-group">
+                      <h3>Provenance and sources</h3>
+                      <dl>
+                        <div class="field-entry"><dt>Provenance and Comments</dt><dd>Provenance narrative and related catalog comments.</dd></div>
+                        <div class="field-entry"><dt>Archival Sources</dt><dd>Archive references associated with the artwork.</dd></div>
+                        <div class="field-entry"><dt>Literature</dt><dd>Published references associated with the artwork.</dd></div>
+                      </dl>
+                    </section>
+
+                    <section class="field-group">
+                      <h3>Movement</h3>
+                      <dl>
+                        <div class="field-entry"><dt>Intake Date</dt><dd>Recorded date the artwork entered the archive.</dd></div>
+                        <div class="field-entry"><dt>Intake Place</dt><dd>Recorded place of intake.</dd></div>
+                        <div class="field-entry"><dt>Intake Year</dt><dd>Numeric year derived from the intake date.</dd></div>
+                        <div class="field-entry"><dt>Intake Month</dt><dd>Numeric month derived from the intake date.</dd></div>
+                        <div class="field-entry"><dt>Transfer Date</dt><dd>Recorded date of transfer.</dd></div>
+                        <div class="field-entry"><dt>Transfer Place</dt><dd>Recorded destination or place of transfer.</dd></div>
+                        <div class="field-entry"><dt>Transfer Year</dt><dd>Numeric year derived from the transfer date.</dd></div>
+                        <div class="field-entry"><dt>Transfer Month</dt><dd>Numeric month derived from the transfer date.</dd></div>
+                        <div class="field-entry"><dt>Repatriation Date</dt><dd>Recorded date of repatriation.</dd></div>
+                        <div class="field-entry"><dt>Repatriation Year</dt><dd>Numeric year derived from the repatriation date.</dd></div>
+                        <div class="field-entry"><dt>Repatriation Month</dt><dd>Numeric month derived from the repatriation date.</dd></div>
+                        <div class="field-entry"><dt>Repatriated to France</dt><dd>Whether the artwork was recorded as repatriated to France.</dd></div>
+                        <div class="field-entry"><dt>Repatriated to Belgium</dt><dd>Whether the artwork was recorded as repatriated to Belgium.</dd></div>
+                        <div class="field-entry"><dt>Repatriated to Holland</dt><dd>Whether the artwork was recorded as repatriated to Holland.</dd></div>
+                        <div class="field-entry"><dt>Restitution Date</dt><dd>Recorded date the artwork was restituted.</dd></div>
+                        <div class="field-entry"><dt>Restitution Year</dt><dd>Numeric year derived from the restitution date.</dd></div>
+                        <div class="field-entry"><dt>Restitution Month</dt><dd>Numeric month derived from the restitution date.</dd></div>
+                        <div class="field-entry"><dt>Restituted</dt><dd>Whether the artwork was recorded as restituted.</dd></div>
+                      </dl>
+                    </section>
+
+                    <section class="field-group">
+                      <h3>Identifiers</h3>
+                      <dl>
+                        <div class="field-entry"><dt>Artwork ID</dt><dd>Unique identifier for the artwork record.</dd></div>
+                        <div class="field-entry"><dt>Aussee Number</dt><dd>Identifier associated with the Aussee records.</dd></div>
+                        <div class="field-entry"><dt>Inventory Number</dt><dd>Recorded inventory identifier.</dd></div>
+                        <div class="field-entry"><dt>Linz Number</dt><dd>Identifier associated with the Linz collection.</dd></div>
+                        <div class="field-entry"><dt>Munich Number</dt><dd>Identifier associated with the Munich records.</dd></div>
+                        <div class="field-entry"><dt>Shipment Number</dt><dd>Identifier associated with an artwork shipment.</dd></div>
+                      </dl>
+                    </section>
+
+                    <section class="field-group">
+                      <h3>Status and images</h3>
+                      <dl>
+                        <div class="field-entry"><dt>Slated for Destruction</dt><dd>Whether the artwork was marked for destruction.</dd></div>
+                        <div class="field-entry"><dt>Image ID</dt><dd>Identifier for an associated image record.</dd></div>
+                        <div class="field-entry"><dt>Image URL</dt><dd>Web address for an associated artwork image.</dd></div>
+                      </dl>
+                    </section>
+                  </div>
+                  <p id="no-fields" class="no-fields" hidden>No matching fields found.</p>
+                </div>
+              </details>
+
+              <div class="prompt-list" aria-label="Suggested questions">
+                <button class="suggestion" type="button">Which artworks were restituted in 1946?</button>
+                <button class="suggestion" type="button">List artists in the David Weill collection</button>
+                <button class="suggestion" type="button">Show artworks transferred from Paris</button>
+                <button class="suggestion" type="button">Which records include image URLs?</button>
+              </div>
+            </section>
+          </aside>
+
+          <section class="assistant-card" aria-labelledby="assistant-title">
+            <div class="assistant-heading">
+              <div>
+                <p class="section-label">Provenance Assistant</p>
+                <h2 id="assistant-title">Investigate the records</h2>
+              </div>
+              <button id="clear-chat" class="clear-chat-button" type="button">Clear current chat</button>
+            </div>
+
+            <div id="conversation" class="conversation" aria-live="polite">
+              <article class="message assistant-message">
+                <div class="avatar" aria-hidden="true">
+                  <img class="provenance-logo" src="/static/images/ai-provenance-logo.png" alt="" />
+                </div>
+                <div class="message-body">
+                  <p>
+                    Welcome. I can help you search artwork metadata and provenance records.
+                    What would you like to investigate?
+                  </p>
+                </div>
+              </article>
+              <div class="welcome-action">
+                <button class="welcome-chat-button" type="button" aria-controls="question">
+                  Chat with Provenance Assistant
+                </button>
+              </div>
+            </div>
+
+            <form id="question-form" class="composer" hidden>
+              <label class="sr-only" for="question">Research question</label>
+              <textarea
+                id="question"
+                name="question"
+                rows="2"
+                maxlength="1000"
+                placeholder="Ask a question about provenance art data"
+                required
+              ></textarea>
+              <button id="submit-button" class="submit-button" type="submit">
+                <span>Search records</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+          </section>
+
+          <aside class="field-card" aria-labelledby="field-card-title">
+            <p class="section-label">Database guide</p>
+            <h2 id="field-card-title">Fields you can search</h2>
+            <p>Browse the available fields and their descriptions while you build a question.</p>
+            <div id="field-guide-slot"></div>
+          </aside>
+        </section>
+      </main>
+
+      <footer>
+        <span>AI Provenance Research Project</span>
+        <span>Built for responsible historical inquiry</span>
+      </footer>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

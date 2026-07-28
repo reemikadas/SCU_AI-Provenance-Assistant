@@ -1,0 +1,94 @@
+﻿question,ground_truth_sql
+How many artworks by the artist 'Félicien Rops' are in our records?,"SELECT COUNT(*) FROM art_data
+WHERE artist LIKE ""%Félicien Rops%"";"
+What is the description of the piece titled 'Leuchterarm.'?,"SELECT description, title FROM art_data
+WHERE title LIKE ""%Leuchterarm.%"";"
+Can you show me a list of all artists included in the 'David-Weill' collection?,"SELECT DISTINCT(artist), collection FROM art_data
+WHERE collection LIKE ""%David-Weill%"";"
+How many medium as paintings were successfully repatriated to France?,"SELECT COUNT(*) FROM art_data
+WHERE medium LIKE ""%painting%""
+AND repatriated_to_france = ""Yes"";"
+List the artworks that were taken in the year 1941.,"SELECT * FROM art_data
+WHERE intake_year = 1941;"
+Which items were marked with the status 'slated for destruction'?,"SELECT * FROM art_data
+WHERE slated_for_destruction = ""Yes"";"
+Show me the distinct history and comments for any artworks that mention 'Jeu de Paume' in their transfer details.,"SELECT DISTINCT(provenance_and_comments), transfer_place FROM art_data
+WHERE transfer_place LIKE ""%Jeu de Paume%""
+AND provenance_and_comments IS NOT NULL;"
+Show me the photos for any artworks created by 'Louis XVI'.,"SELECT t1.artwork_id, t1.artist, t2.image_id, t2.image_url
+FROM art_data t1
+LEFT JOIN artwork_images t2 ON t1.artwork_id = t2.artwork_id
+WHERE t1.artist LIKE ""%Louis XVI%""
+AND t2.image_id IS NOT NULL;"
+Find any objects that have the word 'gold' or 'bronze' in their description.,"SELECT * FROM art_data
+WHERE description LIKE ""%gold%"" OR description LIKE ""%bronze%"";"
+How many 'Decorative Arts' pieces have an image available in the system?,"SELECT COUNT(DISTINCT t1.artwork_id)
+FROM art_data t1
+LEFT JOIN artwork_images t2 ON t1.artwork_id = t2.artwork_id
+WHERE t1.medium LIKE ""%Decorative Arts%""
+AND t2.image_id IS NOT NULL;"
+Who was the original owner of the title 'Chinesische Uhr'?,"SELECT owner, title FROM art_data
+WHERE title LIKE ""%Chinesische Uhr%"";"
+Where were the artworks in the Alphonse Kann collection taken from?,"SELECT DISTINCT intake_place FROM art_data
+WHERE collection LIKE ""%Alphonse Kann%""
+AND intake_place IS NOT NULL;"
+What are the most common types of art (mediums) stored in the database?,"SELECT medium, COUNT(*) AS count
+FROM art_data
+GROUP BY medium
+ORDER BY count DESC;"
+In which year were the most known artworks restituted to their original owners?,"SELECT restitution_year, COUNT(*) AS count 
+FROM art_data
+WHERE restituted = ""Yes"" AND restitution_year IS NOT NULL
+GROUP BY restitution_year
+ORDER BY count DESC
+LIMIT 1;"
+Tell me the top 5 known artists who have the highest number of artworks in this archive.,"SELECT artist, COUNT(*) AS count
+FROM art_data
+WHERE artist IS NOT NULL
+GROUP BY artist
+ORDER BY count DESC
+LIMIT 5;"
+Which artworks were transferred in 'Neuschwanstein'?,"SELECT * FROM art_data
+WHERE transfer_place LIKE ""%Neuschwanstein%"";"
+What items were taken from the 'rue des Bucherons' address in Saint-Germain-en-Laye?,"SELECT * FROM art_data
+WHERE intake_place LIKE ""%rue des Bucherons%"";"
+Show me all the records that were originally held at the 'German Embassy' in Paris?,"SELECT * FROM art_data
+WHERE collection LIKE ""%German Embassy in Paris%"";"
+Can you find the inventory numbers for all items belonging to the 'Halphen' family collection?,"SELECT DISTINCT inventory_no, collection FROM art_data
+WHERE collection LIKE ""%Halphen%"";"
+Show me all art objects that were part of shipment number 'S 87'.,"SELECT * FROM art_data
+WHERE shipment_no LIKE ""%S 87%"";"
+What is the known 'Munich number' for the piece titled 'Rundes Tischchen'?,"SELECT munich_no, title FROM art_data
+WHERE title LIKE ""%Rundes Tischchen%""
+AND munich_no IS NOT NULL;"
+Find all medium with sculptures that are described as being made of 'silver' or 'bronze'.,"SELECT * FROM art_data
+WHERE medium LIKE ""%sculpture%""
+AND (description LIKE ""%silver%"" OR description LIKE ""%bronze%"");"
+How many items are described as having a 'Sèvres-Platte' (Sèvres plate)?,"SELECT COUNT(*) FROM art_data
+WHERE description LIKE ""%Sèvres-Platte%"";"
+Show me the measurements for the 'Ovaler kleiner Schreibtisch'.,"SELECT measurements, title, description, artist FROM art_data
+WHERE title LIKE ""%Ovaler kleiner Schreibtisch%"";"
+"Which items were repatriated to Belgium, and do we have photos of them?","SELECT t1.artwork_id, t1.title, t1.repatriated_to_belgium, t2.image_id, t2.image_url
+FROM art_data t1
+LEFT JOIN artwork_images t2 ON t1.artwork_id = t2.artwork_id
+WHERE t1.repatriated_to_belgium = ""Yes""
+AND t2.image_id IS NOT NULL;"
+Show me all the records where the 'owner' is listed as 'Maurice de Rothschild'.,"SELECT * FROM art_data
+WHERE owner LIKE ""%Maurice de Rothschild%"";"
+Are there any artworks that were transferred to 'Lager Peter' in 1944?,"SELECT * FROM art_data
+WHERE transfer_place LIKE ""%Lager Peter%""
+AND transfer_year = 1944;"
+Which titles with medium 'Paintings' were not restituted and were looted in Paris?,"SELECT title, medium, restituted, intake_place, provenance_and_comments
+FROM art_data
+WHERE medium LIKE ""%Painting%""
+AND (restituted = ""No"" OR restituted IS NULL)
+AND (intake_place LIKE ""%paris%"" OR provenance_and_comments LIKE ""%Paris%"");"
+Show me the art pieces that were seized but never moved and returned to their owners or home countries?,"SELECT title, intake_date, intake_place, restituted, repatriated_to_belgium,
+		repatriated_to_france, repatriated_to_holland, transfer_date, transfer_place
+FROM art_data
+WHERE (intake_date IS NOT NULL AND intake_place IS NOT NULL)
+AND (transfer_date IS NULL AND transfer_place IS NULL)
+AND (restituted = 'No' OR restituted IS NULL)
+AND (repatriated_to_belgium = 'No' OR repatriated_to_belgium IS NULL)
+AND (repatriated_to_france = 'No' OR repatriated_to_france IS NULL)
+AND (repatriated_to_holland = 'No' OR repatriated_to_holland IS NULL);"
