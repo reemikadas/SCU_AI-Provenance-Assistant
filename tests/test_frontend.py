@@ -157,6 +157,19 @@ def test_previous_chats_heading_stays_on_one_line():
     assert b"white-space: nowrap" in response.data
 
 
+def test_primary_action_and_project_footer_have_emphasized_typography():
+    client = create_frontend_app().test_client()
+
+    response = client.get("/static/styles.css")
+
+    assert response.status_code == 200
+    assert b'.brand strong { font-family: "Libre Caslon Display", serif; font-size: 27px; font-weight: 700' in response.data
+    assert b".welcome-chat-button" in response.data
+    assert b"padding: 13px 20px" in response.data
+    assert b"font-size: 14px" in response.data
+    assert b"footer { min-height: 78px; margin-top: 20px" in response.data
+
+
 def test_result_table_has_its_own_scroll_area_and_sticky_controls():
     client = create_frontend_app().test_client()
 
