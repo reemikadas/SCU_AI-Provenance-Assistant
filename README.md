@@ -11,6 +11,8 @@ The [ERR Jeu de Paume advanced search catalog](https://www.errproject.org/jeudep
 
 AI Provenance Assistant adds an LLM-powered research layer over the collection database. Users can ask questions in natural language, review the generated SQL, and explore the resulting records without writing SQL themselves. The project is intended to make provenance research more accessible to nontechnical users while preserving a transparent, read-only query workflow for researchers who want to inspect how each result was produced.
 
+The current interface is available through the [live AI Provenance Assistant](http://ec2-18-222-187-17.us-east-2.compute.amazonaws.com:8501/). The project is also featured in Santa Clara University's article, [“A Team From Santa Clara University’s Business School Is Working to Use AI to Uncover Nazi-Looted Art”](https://www.scu.edu/news-and-events/feature-stories/2026/stories/a-team-from-santa-clara-universitys-business-school-is-working-to-use-ai-to-uncover-nazi-looted-art.html).
+
 ## Interface
 
 ![AI Provenance Assistant interface](static/images/ui-preview.png)
@@ -174,4 +176,4 @@ The application validates generated SQL and restricts it to approved read-only q
 
 ## Project status
 
-Local development and testing are complete. Production deployment configuration will be documented separately.
+The application is deployed on AWS EC2 and available through the [live research interface](http://ec2-18-222-187-17.us-east-2.compute.amazonaws.com:8501/). Development continues as the research project expands.
