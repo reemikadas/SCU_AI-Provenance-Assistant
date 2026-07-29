@@ -35,14 +35,14 @@ button { cursor: pointer; }
 }
 
 .site-header {
-  min-height: 88px;
+  min-height: 84px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   border-bottom: 1px solid rgba(30, 43, 40, 0.12);
 }
 
 .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.brand-copy { display: grid; gap: 3px; }
 .brand-mark, .avatar {
   display: grid;
   place-items: center;
@@ -50,17 +50,12 @@ button { cursor: pointer; }
 }
 .brand-mark { width: 46px; height: 46px; border-radius: 50%; filter: drop-shadow(0 7px 10px rgba(33, 76, 67, 0.18)); }
 .provenance-logo { display: block; width: 100%; height: 100%; object-fit: contain; }
-.brand strong { font-family: "Libre Caslon Display", serif; font-size: 22px; font-weight: 400; }
+.brand strong { font-family: "Libre Caslon Display", serif; font-size: 27px; font-weight: 400; line-height: 1.05; }
+.brand small { color: var(--forest); font-size: 12px; line-height: 1.25; }
 
-.status { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
-.status span { width: 8px; height: 8px; border-radius: 50%; background: #4d8b70; box-shadow: 0 0 0 4px #dceadf; }
-
-main { padding: 0 0 36px; }
-.hero { max-width: 1040px; margin: 0 auto; padding: 58px 0 48px; text-align: center; }
+main { padding: 20px 0 36px; }
 .section-label { margin: 0 0 10px; color: var(--rust); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-h1, h2 { font-family: "Libre Caslon Display", serif; font-weight: 400; }
-h1 { margin: 0; font-size: clamp(58px, 7vw, 96px); line-height: 0.98; letter-spacing: -0.035em; }
-.hero-tagline { margin: 22px 0 0; color: var(--forest); font-family: "Libre Caslon Display", serif; font-size: clamp(25px, 2.5vw, 37px); line-height: 1.2; }
+h2 { font-family: "Libre Caslon Display", serif; font-weight: 400; }
 
 .research-grid { display: grid; grid-template-columns: minmax(250px, 0.31fr) minmax(560px, 1fr) minmax(300px, 0.38fr); gap: 20px; align-items: start; }
 .sidebar-stack { display: grid; gap: 18px; position: sticky; top: 18px; max-height: calc(100vh - 36px); overflow-y: auto; scrollbar-width: thin; }
@@ -186,10 +181,12 @@ footer { min-height: 78px; display: flex; justify-content: space-between; align-
 
 @media (max-width: 620px) {
   .page-shell { padding: 0 18px; }
-  .status, footer span:last-child { display: none; }
-  .hero { padding-top: 42px; padding-bottom: 36px; }
-  h1 { font-size: 50px; }
-  .hero-tagline { font-size: 26px; }
+  .site-header { min-height: 76px; }
+  .brand { gap: 10px; }
+  .brand-mark { width: 40px; height: 40px; }
+  .brand strong { font-size: 22px; }
+  .brand small { font-size: 11px; }
+  footer span:last-child { display: none; }
   .prompt-list { grid-template-columns: 1fr; }
   .guide-card, .history-card, .assistant-card, .field-card { border-radius: 18px; }
   .assistant-heading, .conversation { padding-left: 18px; padding-right: 18px; }

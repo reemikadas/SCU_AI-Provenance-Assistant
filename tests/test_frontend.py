@@ -8,10 +8,13 @@ def test_frontend_serves_the_provenance_search_experience():
     response = client.get("/")
 
     assert response.status_code == 200
-    assert b"Provenance Explorer" in response.data
-    assert response.data.index(b"Provenance Explorer") < response.data.index(b"<main>")
-    assert b"<h1>AI Provenance Assistant</h1>" in response.data
+    assert b'<strong>AI Provenance Assistant</strong>' in response.data
+    assert response.data.index(b"AI Provenance Assistant") < response.data.index(b"<main>")
     assert b"Trace the story behind every record." in response.data
+    assert b'class="brand-copy"' in response.data
+    assert b'class="hero"' not in response.data
+    assert b"Research workspace" not in response.data
+    assert b"Provenance Explorer" not in response.data
     guide_title = response.data.index(b"Start with a focused question")
     focused_copy = response.data.index(
         b"Ask focused questions about artists, collections, restitution, transfer history,"
