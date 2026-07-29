@@ -15,9 +15,17 @@ const PROVENANCE_LOGO_HTML =
   '<img class="provenance-logo" src="/static/images/ai-provenance-logo.png" alt="">';
 
 if (fieldGuide && fieldGuideSlot) {
-  fieldGuide.open = true;
   fieldGuideSlot.appendChild(fieldGuide);
 }
+
+fieldGroups.forEach((group) => {
+  group.addEventListener("toggle", () => {
+    if (!group.open || fieldSearch?.value.trim()) return;
+    fieldGroups.forEach((otherGroup) => {
+      if (otherGroup !== group) otherGroup.open = false;
+    });
+  });
+});
 
 const STORAGE_KEY = "ai-provenance-chats-v1";
 const MAX_SAVED_CHATS = 30;
@@ -628,6 +636,7 @@ fieldSearch?.addEventListener("input", () => {
       if (matches) groupCount += 1;
     });
     group.hidden = groupCount === 0;
+    group.open = Boolean(search && groupCount);
     visibleCount += groupCount;
   });
   noFields.hidden = visibleCount > 0;

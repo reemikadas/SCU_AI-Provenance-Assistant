@@ -56,6 +56,17 @@ def test_frontend_includes_searchable_field_guide_and_exact_movement_fields():
     assert b"Repatriated to Belgium" in response.data
     assert b"Repatriated to Holland" in response.data
     assert b"Name of the artist" in response.data
+    assert b'<details class="field-guide">' in response.data
+    assert response.data.count(b'<details class="field-group">') == 6
+    for category in (
+        b"Artwork details",
+        b"Ownership and collection",
+        b"Provenance and sources",
+        b"Movement",
+        b"Identifiers",
+        b"Status and images",
+    ):
+        assert b'<span class="field-group-title">' + category + b"</span>" in response.data
     assert b'id="field-guide-slot"' in response.data
     assert response.data.index(b'id="assistant-title"') < response.data.index(
         b'id="field-guide-slot"'
@@ -94,6 +105,10 @@ def test_frontend_javascript_supports_sql_display_and_pagination():
     assert b"ai-provenance-chats-v1" in response.data
     assert b"renderChatHistory" in response.data
     assert b"fieldGuideSlot.appendChild(fieldGuide)" in response.data
+    assert b"fieldGuide.open = true" not in response.data
+    assert b'group.addEventListener("toggle"' in response.data
+    assert b"otherGroup.open = false" in response.data
+    assert b"group.open = Boolean(search && groupCount)" in response.data
     assert b"PROVENANCE_LOGO_HTML" in response.data
     assert b"PROVENANCE_PATH_SVG" not in response.data
     assert b"COLLECTION_SEAL_SVG" not in response.data
@@ -124,11 +139,12 @@ def test_chat_workspace_uses_available_viewport_height():
     response = client.get("/static/styles.css")
 
     assert response.status_code == 200
-    assert b"height: clamp(760px, calc(100vh - 36px), 1050px)" in response.data
     assert b".conversation { flex: 1; min-height: 0; max-height: none" in response.data
     assert b".fixed-intro" in response.data
     assert b"position: sticky" in response.data
     assert b"top: 0" in response.data
+    assert b"--workspace-height:" in response.data
+    assert b"height: var(--workspace-height)" in response.data
 
 
 def test_previous_chats_heading_stays_on_one_line():
