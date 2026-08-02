@@ -76,16 +76,20 @@ CREATE INDEX IF NOT EXISTS idx_generations_finish_reason
 ON openrouter_generations(finish_reason_normalized);
 """
 
-def create_database() -> None:
-    DATABASE_DIR.mkdir(parents=True, exist_ok=True)
+def create_database(
+        database_path: Path | None = None,
+) -> Path:
+    target_path = database_path or DATABASE_PATH
+    target_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with sqlite3.connect(DATABASE_PATH) as connection:
+    with sqlite3.connect(target_path) as connection:
         connection.execute("PRAGMA foreign_keys = ON")
         connection.execute("PRAGMA journal_mode = WAL")
         connection.executescript(SCHEMA)
         connection.commit()
     
-    print(f"Database created successfully: {DATABASE_PATH}")
+    print(f"Database created successfully: {target_path}")
+    return target_path
 
 if __name__ == "__main__":
     create_database()

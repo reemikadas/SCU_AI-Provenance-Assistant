@@ -339,7 +339,7 @@ def begin_import(
     connection.commit()
     return run_id
 
-def import_csv(file_path: Path) -> None:
+def import_csv(file_path: Path, database_path: Path | None = None,) -> None:
     resolved_path = file_path.expanduser().resolve()
 
     if not resolved_path.exists():
@@ -350,12 +350,13 @@ def import_csv(file_path: Path) -> None:
     if resolved_path.suffix.lower() != ".csv":
         raise ValueError("The input file must use the .csv extension.")
     
-    create_database()
+    target_database_path = database_path or DATABASE_PATH
+    create_database(target_database_path)
 
     source_sha256 = calculate_sha256(resolved_path)
     started_at = datetime.now(timezone.utc).isoformat()
 
-    with sqlite3.connect(DATABASE_PATH) as connection:
+    with sqlite3.connect(target_database_path) as connection:
         run_id = begin_import(
             connection=connection,
             source_file=resolved_path.name,
@@ -445,7 +446,7 @@ def import_csv(file_path: Path) -> None:
     print(f"Rows read: {rows_read}")
     print(f"Rows inserted: {rows_inserted}")
     print(f"Rows skipped as duplicates: {rows_skipped}")
-    print(f"Database: {DATABASE_PATH}")
+    print(f"Database: {target_database_path}")
 
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
