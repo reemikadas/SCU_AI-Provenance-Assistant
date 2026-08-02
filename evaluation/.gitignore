@@ -1,0 +1,25 @@
+# local environment
+.venv/
+.env
+
+# Python Files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# macOS files
+.DS_Store
+
+# Raw and generated data
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Local Databases
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Generated Tableau extracts
+tableau/*.hyper
