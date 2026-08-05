@@ -34,8 +34,14 @@
       </div>
 
       <main>
-        <section class="disclaimer-card" aria-labelledby="disclaimer-title">
-          <h2 id="disclaimer-title">Acknowledgement &amp; Disclaimer</h2>
+        <details class="disclaimer-card" open aria-labelledby="disclaimer-title">
+          <summary class="disclaimer-summary">
+            <h2 id="disclaimer-title">
+              <span>Acknowledgement &amp; Disclaimer</span>
+              <span class="disclaimer-toggle when-open">Hide</span>
+              <span class="disclaimer-toggle when-closed">Show</span>
+            </h2>
+          </summary>
           <div class="disclaimer-copy">
             <p>
               This website incorporates data derived from the Jeu de Paume Database maintained by
@@ -60,7 +66,7 @@
               research.
             </p>
           </div>
-        </section>
+        </details>
 
         <section class="research-grid">
           <aside class="sidebar-stack">

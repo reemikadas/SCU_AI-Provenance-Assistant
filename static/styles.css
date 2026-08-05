@@ -172,8 +172,17 @@ textarea:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(33, 76,
   background: var(--card);
   box-shadow: var(--shadow);
 }
+.disclaimer-summary {
+  cursor: pointer;
+  list-style: none;
+}
+.disclaimer-summary::-webkit-details-marker { display: none; }
 .disclaimer-card h2 {
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   color: var(--rust);
   font-family: "DM Sans", sans-serif;
   font-size: 12px;
@@ -181,6 +190,16 @@ textarea:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(33, 76,
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+.disclaimer-toggle {
+  flex: 0 0 auto;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.disclaimer-card[open] .when-closed { display: none; }
+.disclaimer-card:not([open]) .when-open { display: none; }
 .disclaimer-copy { max-width: 1320px; margin-top: 14px; }
 .disclaimer-copy p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .disclaimer-copy p:last-child { margin-bottom: 0; }

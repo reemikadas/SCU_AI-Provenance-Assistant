@@ -177,7 +177,11 @@ def test_frontend_displays_acknowledgment_and_disclaimer():
     normalized_html = b" ".join(response.data.split())
 
     assert response.status_code == 200
+    assert b'<details class="disclaimer-card" open' in response.data
+    assert b'<summary class="disclaimer-summary">' in response.data
     assert b'Acknowledgement &amp; Disclaimer' in response.data
+    assert b'<span class="disclaimer-toggle when-open">Hide</span>' in response.data
+    assert b'<span class="disclaimer-toggle when-closed">Show</span>' in response.data
     assert b"Source and use notice" not in response.data
     assert response.data.index(b'disclaimer-card') < response.data.index(b'research-grid')
     assert b"data derived from the Jeu de Paume Database" in normalized_html
