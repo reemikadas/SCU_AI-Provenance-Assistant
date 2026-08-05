@@ -177,7 +177,9 @@ def test_frontend_displays_acknowledgment_and_disclaimer():
     normalized_html = b" ".join(response.data.split())
 
     assert response.status_code == 200
-    assert b'Acknowledgment &amp; Disclaimer' in response.data
+    assert b'Acknowledgement &amp; Disclaimer' in response.data
+    assert b"Source and use notice" not in response.data
+    assert response.data.index(b'disclaimer-card') < response.data.index(b'research-grid')
     assert b"data derived from the Jeu de Paume Database" in normalized_html
     assert (
         b"responses may contain inaccuracies, omissions, or misinterpretations"
@@ -187,6 +189,11 @@ def test_frontend_displays_acknowledgment_and_disclaimer():
     assert b'href="https://www.errproject.org/jeudepaume/"' in response.data
     assert b'target="_blank"' in response.data
     assert b'rel="noopener noreferrer"' in response.data
+
+    styles = client.get("/static/styles.css")
+    assert styles.status_code == 200
+    assert b".disclaimer-card h2" in styles.data
+    assert b"color: var(--rust)" in styles.data
 
 
 def test_result_table_has_its_own_scroll_area_and_sticky_controls():

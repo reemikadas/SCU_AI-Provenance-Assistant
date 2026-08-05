@@ -165,7 +165,7 @@ textarea:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(33, 76,
 .submit-button:hover { background: #8e432d; }
 .submit-button:disabled { cursor: wait; opacity: 0.6; }
 .disclaimer-card {
-  margin-top: 20px;
+  margin-bottom: 20px;
   padding: 28px 30px;
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -174,11 +174,14 @@ textarea:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(33, 76,
 }
 .disclaimer-card h2 {
   margin: 0;
-  font-family: "Libre Caslon Display", serif;
-  font-size: 27px;
-  font-weight: 400;
+  color: var(--rust);
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
-.disclaimer-copy { max-width: 1320px; margin-top: 18px; }
+.disclaimer-copy { max-width: 1320px; margin-top: 14px; }
 .disclaimer-copy p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .disclaimer-copy p:last-child { margin-bottom: 0; }
 .disclaimer-copy a { color: var(--forest); font-weight: 600; text-underline-offset: 3px; }
@@ -221,6 +224,6 @@ footer { min-height: 78px; margin-top: 20px; display: flex; justify-content: spa
   .page-size-label { margin-left: auto; }
   .submit-button { min-height: 50px; }
   .disclaimer-card { padding: 22px 20px; border-radius: 18px; }
-  .disclaimer-card h2 { font-size: 24px; }
+  .disclaimer-card h2 { font-size: 12px; }
   .disclaimer-copy p { font-size: 13px; }
 }
