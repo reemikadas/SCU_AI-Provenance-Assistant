@@ -183,7 +183,7 @@ def test_frontend_displays_acknowledgment_and_disclaimer():
     assert b'<span class="disclaimer-toggle when-open">Hide</span>' in response.data
     assert b'<span class="disclaimer-toggle when-closed">Show</span>' in response.data
     assert b"Source and use notice" not in response.data
-    assert response.data.index(b'disclaimer-card') < response.data.index(b'research-grid')
+    assert response.data.index(b'disclaimer-card') > response.data.index(b'research-grid')
     assert b"data derived from the Jeu de Paume Database" in normalized_html
     assert (
         b"responses may contain inaccuracies, omissions, or misinterpretations"

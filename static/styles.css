@@ -165,7 +165,7 @@ textarea:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(33, 76,
 .submit-button:hover { background: #8e432d; }
 .submit-button:disabled { cursor: wait; opacity: 0.6; }
 .disclaimer-card {
-  margin-bottom: 20px;
+  margin-top: 20px;
   padding: 28px 30px;
   border: 1px solid var(--line);
   border-radius: 24px;
