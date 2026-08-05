@@ -170,6 +170,25 @@ def test_primary_action_and_project_footer_have_emphasized_typography():
     assert b"footer { min-height: 78px; margin-top: 20px" in response.data
 
 
+def test_frontend_displays_acknowledgment_and_disclaimer():
+    client = create_frontend_app().test_client()
+
+    response = client.get("/")
+    normalized_html = b" ".join(response.data.split())
+
+    assert response.status_code == 200
+    assert b'Acknowledgment &amp; Disclaimer' in response.data
+    assert b"data derived from the Jeu de Paume Database" in normalized_html
+    assert (
+        b"responses may contain inaccuracies, omissions, or misinterpretations"
+        in normalized_html
+    )
+    assert b"intended solely for research and educational purposes" in normalized_html
+    assert b'href="https://www.errproject.org/jeudepaume/"' in response.data
+    assert b'target="_blank"' in response.data
+    assert b'rel="noopener noreferrer"' in response.data
+
+
 def test_result_table_has_its_own_scroll_area_and_sticky_controls():
     client = create_frontend_app().test_client()
 

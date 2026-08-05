@@ -164,6 +164,25 @@ textarea:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(33, 76,
 .submit-button { min-width: 155px; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--rust); color: white; font-weight: 700; }
 .submit-button:hover { background: #8e432d; }
 .submit-button:disabled { cursor: wait; opacity: 0.6; }
+.disclaimer-card {
+  margin-top: 20px;
+  padding: 28px 30px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.disclaimer-card h2 {
+  margin: 0;
+  font-family: "Libre Caslon Display", serif;
+  font-size: 27px;
+  font-weight: 400;
+}
+.disclaimer-copy { max-width: 1320px; margin-top: 18px; }
+.disclaimer-copy p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.disclaimer-copy p:last-child { margin-bottom: 0; }
+.disclaimer-copy a { color: var(--forest); font-weight: 600; text-underline-offset: 3px; }
+.disclaimer-copy a:hover, .disclaimer-copy a:focus-visible { color: var(--rust); }
 footer { min-height: 78px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(30, 43, 40, 0.12); color: var(--muted); font-size: 14px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
@@ -201,4 +220,7 @@ footer { min-height: 78px; margin-top: 20px; display: flex; justify-content: spa
   .pagination span { width: 100%; margin-right: 0; }
   .page-size-label { margin-left: auto; }
   .submit-button { min-height: 50px; }
+  .disclaimer-card { padding: 22px 20px; border-radius: 18px; }
+  .disclaimer-card h2 { font-size: 24px; }
+  .disclaimer-copy p { font-size: 13px; }
 }
