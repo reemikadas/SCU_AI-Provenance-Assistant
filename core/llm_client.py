@@ -11,6 +11,7 @@ from core.config import Settings
 class LLMCompletion:
     content: str
     model: str
+    generation_id: str | None = None # Eval code update
 
 
 class CompatibleLLMClient:
@@ -53,4 +54,6 @@ class CompatibleLLMClient:
         content = response.choices[0].message.content
         if not content:
             raise ValueError("The model returned an empty response.")
-        return LLMCompletion(content=content, model=response.model or self.model)
+        return LLMCompletion(content=content,
+                             model=response.model or self.model,
+                             generation_id=getattr(response, "id", None),) # Eval code update

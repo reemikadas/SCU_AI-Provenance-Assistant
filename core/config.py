@@ -20,8 +20,8 @@ class Settings:
     db_query_timeout_ms: int = 15_000
     llm_api_key: str = ""
     llm_base_url: str = "https://openrouter.ai/api/v1"
-    llm_model: str = "mistralai/devstral-2512"
-    llm_fallback_model: str = "cohere/north-mini-code:free"
+    llm_model: str = "qwen/qwen3-coder"
+    llm_fallback_model: str = "deepseek/deepseek-v3.2-20251201"
     llm_max_tokens: int = 1024
     llm_site_url: str = "http://127.0.0.1:5000"
     llm_app_name: str = "AI Provenance Assistant"
@@ -49,9 +49,9 @@ class Settings:
             db_query_timeout_ms=int(os.getenv("DB_QUERY_TIMEOUT_MS", "15000")),
             llm_api_key=os.getenv("LLM_API_KEY", os.getenv("OPENROUTER_API_KEY", "")),
             llm_base_url=os.getenv("LLM_BASE_URL", "https://openrouter.ai/api/v1"),
-            llm_model=os.getenv("LLM_MODEL", "mistralai/devstral-2512"),
+            llm_model=os.getenv("LLM_MODEL", "qwen/qwen3-coder"),
             llm_fallback_model=os.getenv(
-                "LLM_FALLBACK_MODEL", "cohere/north-mini-code:free"
+                "LLM_FALLBACK_MODEL", "deepseek/deepseek-v3.2-20251201"
             ),
             llm_max_tokens=int(os.getenv("LLM_MAX_TOKENS", "1024")),
             llm_site_url=os.getenv("LLM_SITE_URL", "http://127.0.0.1:5000"),

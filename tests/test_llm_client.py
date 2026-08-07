@@ -12,13 +12,14 @@ def test_openrouter_uses_devstral_first_and_cohere_as_fallback():
         def create(**kwargs):
             recorded.update(kwargs)
             return SimpleNamespace(
-                model="mistralai/devstral-2512",
+                id="gen-test-123", # Eval code update
+                model="qwen/qwen3-coder",
                 choices=[SimpleNamespace(message=SimpleNamespace(content="SELECT 1"))],
             )
 
     client = CompatibleLLMClient.__new__(CompatibleLLMClient)
-    client.model = "mistralai/devstral-2512"
-    client.fallback_model = "cohere/north-mini-code:free"
+    client.model = "qwen/qwen3-coder"
+    client.fallback_model = "deepseek/deepseek-v3.2-20251201"
     client.use_openrouter_fallbacks = True
     client.client = SimpleNamespace(
         chat=SimpleNamespace(completions=Completions())
@@ -26,12 +27,13 @@ def test_openrouter_uses_devstral_first_and_cohere_as_fallback():
 
     result = client.complete([{"role": "user", "content": "Return SQL"}], max_tokens=100)
 
-    assert recorded["model"] == "mistralai/devstral-2512"
+    assert recorded["model"] == "qwen/qwen3-coder"
     assert recorded["extra_body"] == {
-        "models": ["cohere/north-mini-code:free"]
+        "models": ["deepseek/deepseek-v3.2-20251201"]
     }
     assert result.content == "SELECT 1"
-    assert result.model == "mistralai/devstral-2512"
+    assert result.model == "qwen/qwen3-coder"
+    assert result.generation_id == "gen-test-123" # Eval code update
 
 
 def test_non_openrouter_provider_does_not_receive_openrouter_fallback_fields():
@@ -62,5 +64,5 @@ def test_non_openrouter_provider_does_not_receive_openrouter_fallback_fields():
 def test_settings_expose_the_requested_model_order():
     settings = Settings()
 
-    assert settings.llm_model == "mistralai/devstral-2512"
-    assert settings.llm_fallback_model == "cohere/north-mini-code:free"
+    assert settings.llm_model == "qwen/qwen3-coder"
+    assert settings.llm_fallback_model == "deepseek/deepseek-v3.2-20251201"

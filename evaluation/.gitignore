@@ -3,9 +3,10 @@
 .env
 
 # Python Files
-__pycache__/
+**/__pycache__/
 *.py[cod]
 .pytest_cache/
+.coverage
 
 # macOS files
 .DS_Store
@@ -21,5 +22,5 @@ database/*.db
 database/*.sqlite
 database/*.sqlite3
 
-# Generated Tableau extracts
-tableau/*.hyper
+# Generated dashboard files
+looker/*.csv
