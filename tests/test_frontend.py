@@ -194,6 +194,15 @@ def test_frontend_displays_acknowledgment_and_disclaimer():
     assert b"Users should also review the terms and disclaimers" in normalized_html
     assert b"Jewish Digital Cultural Recovery Project" in normalized_html
     assert (
+        b"The Assistant's data is refreshed periodically against the source database."
+        in normalized_html
+    )
+    assert b"<strong>Data last refreshed: [7/16/2025].</strong>" in response.data
+    assert (
+        b"Corrections or updates made to the source database after that date may not yet be "
+        b"reflected in the Assistant's responses." in normalized_html
+    )
+    assert (
         b"responses may contain inaccuracies, omissions, or misinterpretations"
         in normalized_html
     )
