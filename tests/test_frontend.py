@@ -184,13 +184,23 @@ def test_frontend_displays_acknowledgment_and_disclaimer():
     assert b'<span class="disclaimer-toggle when-closed">Show</span>' in response.data
     assert b"Source and use notice" not in response.data
     assert response.data.index(b'disclaimer-card') > response.data.index(b'research-grid')
-    assert b"data derived from the Jeu de Paume Database" in normalized_html
+    assert (
+        b"Cultural Plunder by the Einsatzstab Reichsleiter Rosenberg: Database of Art Objects "
+        b"at the Jeu de Paume" in normalized_html
+    )
+    assert b"Conference on Jewish Material Claims Against Germany" in normalized_html
+    assert b"World Jewish Restitution Organization" in normalized_html
+    assert b"hosted by the United States Holocaust Memorial Museum" in normalized_html
+    assert b"Users should also review the terms and disclaimers" in normalized_html
+    assert b"Jewish Digital Cultural Recovery Project" in normalized_html
     assert (
         b"responses may contain inaccuracies, omissions, or misinterpretations"
         in normalized_html
     )
     assert b"intended solely for research and educational purposes" in normalized_html
-    assert b'href="https://www.errproject.org/jeudepaume/"' in response.data
+    assert b'href="https://errproject.org/jeudepaume"' in response.data
+    assert b'href="https://jdcrp.org/"' in response.data
+    assert b'href="https://explorer.rjlegacy.org/"' in response.data
     assert b'target="_blank"' in response.data
     assert b'rel="noopener noreferrer"' in response.data
 
