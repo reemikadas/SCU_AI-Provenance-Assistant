@@ -62,8 +62,8 @@ The LLM receives the database schema, the current question, and a bounded amount
 | Database | MySQL | Stores and queries provenance and artwork records |
 | Offline data option | DuckDB and CSV | Supports local testing without MySQL |
 | LLM gateway | OpenRouter | Routes requests to the primary and fallback models |
-| Primary model | Mistral Devstral 2 2512 | Generates MySQL queries from natural-language questions |
-| Fallback model | Cohere North Mini Code | Handles retryable primary-model provider failures |
+| Primary model | Qwen3 Coder 480B A35B | Generates MySQL queries from natural-language questions |
+| Fallback model | DeepSeek V3.2 | Handles retryable primary-model provider failures |
 | SQL validation | SQLGlot | Parses, normalizes, restricts, and paginates generated SQL |
 | Testing | Pytest and HTTPX | Verifies API, service, SQL-policy, database, and frontend behavior |
 
