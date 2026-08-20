@@ -40,7 +40,7 @@ flowchart LR
     B --> F["Flask frontend"]
     F --> A["FastAPI backend"]
     A --> P["Prompt and schema context"]
-    P --> L["OpenRouter<br/>Devstral primary<br/>Cohere fallback"]
+    P --> L["OpenRouter<br/>Qwen3 primary<br/>DeepSeek fallback"]
     L --> V["SQLGlot validation<br/>and domain rules"]
     V --> M[("MySQL provenance database")]
     M --> R["Paginated results<br/>or streamed CSV"]
