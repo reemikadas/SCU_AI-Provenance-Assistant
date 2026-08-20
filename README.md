@@ -30,7 +30,7 @@ The interface provides a clean research workspace with saved chat sessions, sugg
 - **Conversation support:** Preserve multiple research chats and answer follow-up requests for previously executed SQL.
 - **Paginated results:** Display 25, 50, or 100 records per page without sending database rows back to the LLM.
 - **Streamed CSV exports:** Export the complete validated result set, up to the configured safety limit, in batches without holding the entire CSV in memory.
-- **Model fallback:** Use Mistral Devstral as the primary SQL-generation model and Cohere North Mini Code as the OpenRouter fallback.
+- **Model fallback:** Use Qwen3 Coder 480B A35B as the primary SQL-generation model and DeepSeek V3.2 as the OpenRouter fallback.
 
 ## Architecture
 
